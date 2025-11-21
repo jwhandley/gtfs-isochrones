@@ -1,0 +1,31 @@
+// proto/timetable.proto
+syntax = "proto3";
+
+package timetable;
+
+message Timetable {
+  repeated Stop       stops       = 1;
+  repeated Transfer   transfers   = 2;
+  repeated Connection connections = 3;
+}
+
+message Connection {
+  uint32 trip_id        = 1;
+  uint32 from_stop_id   = 2;
+  uint32 to_stop_id     = 3;
+  uint32 departure_time = 4;
+  uint32 arrival_time   = 5;
+}
+
+message Transfer {
+  uint32 from_stop_id  = 1;
+  uint32 to_stop_id    = 2;
+  uint32 transfer_time = 3;
+}
+
+message Stop {
+  uint32 stop_id   = 1;
+  string stop_name = 2;
+  double lat       = 3;
+  double lon       = 4;
+}
